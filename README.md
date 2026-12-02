@@ -1,22 +1,40 @@
-# LP — design reference
+# WAN_FES（Masuda WANderful Festival 2027 公式サイト）
 
-This is a design mockup created in a visual design tool, exported as a
-standalone page. Treat it as a REFERENCE MOCKUP, not production code:
-the markup and inline styles carry the design's precise values — colors,
-font sizes, spacing, radii, shadows, layout — which an implementation
-should replicate faithfully in its own components and styling system
-rather than copy wholesale.
+2027年5月2日（日）島根県立万葉公園 太陽の広場で開催する「ワンフェス」の公式サイトです。
+JavaScript を使わない静的サイトで、GitHub Pages や MAMP にそのまま置いて表示できます。
 
-## Contents
+## ページ構成
 
-- `Main.dc.html` — the artboard (a Design Component: an `<x-dc>`
-  template + a small logic class). The values to replicate live in its
-  inline `style="…"` attributes and the `<helmet><style>` block.
-- `support.js`, `vendor/react*.js` — the runtime that renders the
-  component in a browser; not part of the design.
+| ファイル | 内容 |
+| --- | --- |
+| `index.html` | トップ（LP）。フェスについて／コンテンツ／スタンプラリー／当日のながれ／公式LINE／開催概要／出店者募集／よくある質問 |
+| `overview.html` | 開催概要（日時・会場・料金・コンテンツ詳細・タイムテーブル） |
+| `rules.html` | 参加条件・会場ルール・もしものとき |
+| `guide.html` | 来場ガイド（持ち物・熱中症・アクセス・雨天時）とよくある質問 |
+| `exhibitors.html` | 出店者募集 |
+| `privacy.html` | プライバシーポリシー |
+| `terms.html` | 参加規約 |
+| `assets/css/site.css` | 全ページ共通のスタイル（元のデザインの値をそのまま使用） |
+| `assets/line-qr.svg` | 公式LINE（https://lin.ee/YzYgVkV）の友だち追加QRコード |
 
-## Viewing
+`support.js` と `vendor/` は、以前のデザイン書き出し版を表示するためのプログラムです。今の HTML からは読み込んでいないので、削除して構いません。
 
-Serve the folder (e.g. `python3 -m http.server`) and open `Main.dc.html`;
-some browsers block the scripts over file://.
-# WAN_FES
+## 未確定の項目
+
+まだ決まっていない値は、ページ上で点線の枠（`class="tbd"`）で「決定次第お知らせします」と表示しています。
+決まったら該当箇所を書き換えてください。次のコマンドで一覧を出せます。
+
+```
+grep -n 'class="tbd"' *.html
+```
+
+「（予定）」と書いた値（入場料1,000円、1人2頭まで、リード1.5m以内、ワクチン1年以内、応募フォーム1月10日公開、事前受付3月中旬開始など）も、確定したら「（予定）」を外してください。
+
+主な未確定事項：雨天時の対応／証明書の確認方法／子犬の月齢／出店料・締切・搬入時間／景品／ミニゲームと相談の時刻／給水所・テントの数／臨時駐車場／事故・ケガの責任の扱い（保険の内容）／個人情報の保存期間。
+
+## セキュリティ
+
+- スクリプトは一切読み込みません。各ページの Content-Security-Policy（meta）で `script-src 'none'` にしています。JavaScript を追加する場合は CSP も見直してください。
+- 外部リンクは `rel="noopener noreferrer"` を付けて新しいタブで開きます。
+- フォームはこのサイトに置かず、公式LINEや外部フォームで受け付けます。応募フォームを公開するときは、集める項目を必要最小限にし、閲覧できる人を運営者に限ってください。
+- プライバシーポリシーと参加規約は叩き台です。公開前に主催者で内容を確認してください。

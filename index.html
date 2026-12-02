@@ -2,136 +2,42 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Masuda WANderful Festival 2027</title>
-<script src="./vendor/react.js"></script>
-<script src="./vendor/react-dom.js"></script>
-<script src="./support.js"></script>
+<meta name="description" content="2027年5月2日（日）島根県立万葉公園で開催。愛犬と遊んで・学んで・つながる一日。ドッグラン、スタンプラリー、トレーナー相談、ミニゲーム運動会、出店ブース。">
+<meta property="og:title" content="Masuda WANderful Festival 2027">
+<meta property="og:description" content="2027年5月2日（日）島根県立万葉公園で開催。愛犬と遊んで・学んで・つながる一日。ドッグラン、スタンプラリー、トレーナー相談、ミニゲーム運動会、出店ブース。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./assets/93d92ec171d78e98c246580f98f236ff.webp">
+<link rel="icon" href="./assets/93d92ec171d78e98c246580f98f236ff.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;family=Mochiy+Pop+One&amp;family=Quicksand:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="./assets/css/site.css">
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;family=Mochiy+Pop+One&amp;family=Quicksand:wght@600;700&amp;display=swap">
-<style>
-body{margin:0;background:#FFFBF2}
-a{color:#1C64D9}a:hover{color:#0F3F8F}
-.w{max-width:1120px;margin:0 auto;padding:0 20px;box-sizing:border-box}
-.eb{font-family:'Quicksand',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;color:#1C64D9;margin:0 0 8px}
-.h2{font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:clamp(26px,3.8vw,38px);line-height:1.45;color:#1A1A1A;margin:0}
-.lead{font-size:16px;line-height:2.1;margin:0;color:#2B2B2B}
-.pill{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 10px 0 30px;border-radius:999px;background:#1C64D9;color:#FFFFFF;font-weight:900;font-size:16px;text-decoration:none;border:3px solid #1A1A1A;box-shadow:0 6px 0 #1A1A1A;transition:transform .2s ease,box-shadow .2s ease}
-.pill:hover{color:#FFFFFF;transform:translateY(3px);box-shadow:0 3px 0 #1A1A1A}
-.pill .ar{width:34px;height:34px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:transform .3s ease}
-.pill:hover .ar{transform:translateX(4px)}
-.pill.line{background:#06C755;color:#0B2A17}
-.pill.line:hover{color:#0B2A17}
-.pill.org{background:#F7A531;color:#1A1A1A}
-.pill.org:hover{color:#1A1A1A}
-.pill:focus-visible,.nv:focus-visible,.fab a:focus-visible{outline:3px solid #1C64D9;outline-offset:4px}
-.nv{position:relative;color:#1A1A1A;text-decoration:none;font-weight:700;font-size:14px;padding:12px 2px}
-.nv::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;border-radius:2px;background:#F7A531;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-.nv:hover{color:#1A1A1A}.nv:hover::after{transform:scaleX(1)}
-.card{background:#FFFFFF;border-radius:32px;border:3px solid #1A1A1A;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 6px 0 #1A1A1A}
-.card:hover{transform:translateY(-6px);box-shadow:0 12px 0 #1A1A1A}
-.chara{display:block;height:auto;user-select:none;pointer-events:none}
-.bub{position:relative;background:#FFFFFF;border:3px solid #1A1A1A;border-radius:22px;padding:12px 18px;font-weight:900;font-size:15px;line-height:1.6;color:#1A1A1A;box-shadow:0 4px 0 #1A1A1A}
-.bub::after{content:"";position:absolute;width:18px;height:18px;background:#FFFFFF;border-right:3px solid #1A1A1A;border-bottom:3px solid #1A1A1A;transform:rotate(45deg)}
-.bub.down::after{left:calc(50% - 9px);bottom:-12px}
-.bub.left::after{left:-12px;top:calc(50% - 9px);transform:rotate(135deg)}
-.bub.right::after{right:-12px;top:calc(50% - 9px);transform:rotate(-45deg)}
-.bub.dl::after{left:28px;bottom:-12px}
-.bub.dr::after{right:28px;bottom:-12px}
-
-/* ---------- character motion ---------- */
-.m-bob{animation:bob 2.2s ease-in-out infinite}
-.m-bob2{animation:bob 2.6s ease-in-out infinite;animation-delay:-1s}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-2deg)}}
-.m-wave{transform-origin:50% 90%;animation:wave 1.6s ease-in-out infinite}
-@keyframes wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
-.m-jump{animation:jump 1.4s cubic-bezier(.3,.7,.4,1) infinite}
-@keyframes jump{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.06,.92)}45%{transform:translateY(-36px) scale(.97,1.04) rotate(-4deg)}70%{transform:translateY(0) scale(1.04,.95)}}
-.m-breathe{transform-origin:50% 100%;animation:breathe 3s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.97)}}
-.m-shake{animation:shake 2.8s ease-in-out infinite}
-@keyframes shake{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-6deg)}78%{transform:rotate(6deg)}82%{transform:rotate(-4deg)}86%{transform:rotate(3deg)}}
-.m-run{position:absolute;bottom:6px;left:-180px;width:150px;animation:runx 11s linear infinite}
-.m-run img{animation:hop .35s ease-in-out infinite alternate}
-@keyframes runx{from{left:-180px}to{left:105%}}
-@keyframes hop{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
-.m-zz{animation:zz 3s ease-in-out infinite;opacity:0}
-.m-zz2{animation-delay:1s}.m-zz3{animation-delay:2s}
-@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(26px,-50px) scale(1.1)}}
-.m-spark{animation:spark 1.8s ease-in-out infinite}
-@keyframes spark{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.5}}
-.m-float{animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-16px)}}
-.m-logo{animation:logo 4s ease-in-out infinite}
-@keyframes logo{0%,100%{transform:rotate(-1.5deg) scale(1)}50%{transform:rotate(1.5deg) scale(1.02)}}
-.m-ring{animation:ring 2.2s ease-out infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(6,199,85,.55),0 6px 0 #1A1A1A}70%{box-shadow:0 0 0 16px rgba(6,199,85,0),0 6px 0 #1A1A1A}100%{box-shadow:0 0 0 0 rgba(6,199,85,0),0 6px 0 #1A1A1A}}
-.m-intro{animation:intro .9s cubic-bezier(.2,.8,.2,1) both}
-.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
-@keyframes intro{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
-.m-pop{opacity:0;animation:pop 9s infinite;transform-origin:0 100%}
-@keyframes pop{0%{opacity:0;transform:scale(.6)}6%{opacity:1;transform:scale(1)}88%{opacity:1}96%,100%{opacity:0}}
-/* rotating speech bubbles: 3 lines, 12s cycle */
-.rot{position:relative}
-.rot > *{position:absolute;inset:0;opacity:0;animation:rot 12s infinite}
-.rot > *:nth-child(1){position:relative}
-.rot > *:nth-child(2){animation-delay:4s}
-.rot > *:nth-child(3){animation-delay:8s}
-@keyframes rot{0%{opacity:0;transform:translateY(8px) scale(.9)}3%{opacity:1;transform:none}30%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-6px)}}
-.m-cloud{animation:cloud 40s linear infinite}
-.m-cloud2{animation:cloud 55s linear infinite;animation-delay:-22s}
-@keyframes cloud{from{transform:translateX(-200px)}to{transform:translateX(1640px)}}
-
-/* scroll-driven */
-@supports (animation-timeline: view()){
-  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
-  @keyframes rv{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
-  .rvs{animation:rvs linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
-  @keyframes rvs{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
-  .px{animation:px linear both;animation-timeline:scroll(root);animation-range:0 700px}
-  @keyframes px{to{transform:translateY(90px)}}
-}
-@media (prefers-reduced-motion: reduce){
-  .m-bob,.m-bob2,.m-wave,.m-jump,.m-breathe,.m-shake,.m-run,.m-run img,.m-spark,.m-float,.m-logo,.m-ring,.m-intro,.m-cloud,.m-cloud2,.rv,.rvs,.px{animation:none !important}
-  .m-zz,.m-pop{animation:none !important;opacity:1}
-  .rot > *{animation:none !important;opacity:0}.rot > *:nth-child(1){opacity:1}
-  .m-run{left:60%}
-  .card,.pill,.nv::after{transition:none}
-}
-.fab{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;gap:10px}
-.mascot{position:fixed;left:16px;bottom:16px;z-index:30;display:flex;align-items:flex-end;gap:4px;text-decoration:none}
-@media (max-width:760px){
-  .hide-s{display:none !important}
-  .fab{left:10px;right:10px;bottom:10px}
-  .fab a{flex:1 1 0;padding:6px 10px !important}
-  .mascot{bottom:84px;left:8px}
-  .mascot img{width:74px !important}
-  .mascot .bub{font-size:12.5px;padding:8px 12px;max-width:170px}
-}
-</style>
-</helmet>
-
+<a class="skip" href="#main">本文へスキップ</a>
 <div style="font-family:'Zen Maru Gothic',sans-serif;color:#1A1A1A;background:#FFFBF2;width:100%;overflow:hidden;position:relative">
 
-  <!-- ================= header ================= -->
   <header style="position:relative;z-index:5">
     <div class="w" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:10px">
-      <a href="#top" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#1A1A1A">
-        <img src="./assets/93d92ec171d78e98c246580f98f236ff.webp" alt="Masuda WANderful Festival 2027" style="width:96px;height:auto;display:block">
+      <a href="./index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#1A1A1A">
+        <img src="./assets/93d92ec171d78e98c246580f98f236ff.webp" alt="Masuda WANderful Festival 2027 トップへ" style="width:96px;height:auto;display:block">
       </a>
-      <nav aria-label="ページ内メニュー" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px">
+      <nav aria-label="メニュー" class="sitenav">
         <a class="nv hide-s" href="#about">フェスについて</a>
         <a class="nv hide-s" href="#contents">コンテンツ</a>
-        <a class="nv hide-s" href="#nazo">謎解き</a>
+        <a class="nv hide-s" href="#stamp">スタンプラリー</a>
         <a class="nv hide-s" href="#info">開催概要</a>
+        <a class="nv hide-s" href="./rules.html">参加条件</a>
+        <a class="nv hide-s" href="#shop">出店者募集</a>
         <a href="#line" class="pill line" style="min-height:44px;font-size:14px;padding:0 20px;box-shadow:0 4px 0 #1A1A1A">公式LINE</a>
       </nav>
     </div>
   </header>
-
+  <main id="main">
   <!-- ================= hero ================= -->
   <section id="top" style="position:relative;padding:10px 0 150px">
     <!-- background decorations -->
@@ -143,7 +49,7 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
     </div>
 
     <div class="w" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <p class="m-intro" style="margin:8px 0 0;background:#1A1A1A;color:#FFFFFF;border-radius:999px;padding:8px 22px;font-weight:900;font-size:15px;letter-spacing:.06em">2027.5.2 SUN ／ 万葉公園 太陽の広場</p>
+      <p class="m-intro" style="margin:8px 0 0;background:#1A1A1A;color:#FFFFFF;border-radius:999px;padding:8px 22px;font-weight:900;font-size:15px;letter-spacing:.06em">2027.5.2 SUN 10:00–15:30 ／ 島根県立万葉公園 太陽の広場</p>
 
       <div style="position:relative;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:0;min-height:420px">
         <!-- left: jumping dog -->
@@ -168,8 +74,9 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
       <p class="m-intro d3" style="margin:22px 0 0;font-family:'Mochiy Pop One',sans-serif;font-size:clamp(19px,2.6vw,28px);line-height:1.6;text-align:center">愛犬と、遊んで・学んで・つながる一日。</p>
       <div class="m-intro d4" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:18px">
         <a href="#line" class="pill line m-ring">公式LINEで事前受付<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#04913E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
-        <a href="#nazo" class="pill org">謎解きに挑戦<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C47700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+        <a href="#stamp" class="pill org">スタンプラリーを見る<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C47700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
       </div>
+      <p class="m-intro d4" style="margin:14px 0 0;font-size:14px;font-weight:700;text-align:center">わんちゃんと一緒に来る方は、<a href="./rules.html">参加条件</a>をご確認のうえご来場ください。</p>
     </div>
 
     <!-- ground with running dog -->
@@ -189,7 +96,7 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
         </div>
         <div class="card rv" style="padding:24px 26px;display:flex;gap:16px;align-items:center">
           <div style="width:62px;height:62px;border-radius:50%;background:#FFF1DC;display:flex;align-items:center;justify-content:center;flex:0 0 auto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C47700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></div>
-          <div><div style="font-size:13px;font-weight:700;color:#555555">会場</div><div style="font-weight:900;font-size:18px;line-height:1.5">万葉公園<br>太陽の広場</div></div>
+          <div><div style="font-size:13px;font-weight:700;color:#555555">会場</div><div style="font-weight:900;font-size:18px;line-height:1.5">万葉公園<br>太陽の広場</div><div style="font-size:12px;font-weight:700;color:#555555">島根県益田市</div></div>
         </div>
         <div class="card rv" style="padding:24px 26px;display:flex;gap:16px;align-items:center">
           <div style="width:62px;height:62px;border-radius:50%;background:#EAF3FF;display:flex;align-items:center;justify-content:center;flex:0 0 auto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1C64D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"></path><path d="M9 6v12" stroke-dasharray="2 2"></path></svg></div>
@@ -218,7 +125,7 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
           <span style="background:#FFF1DC;border:2px solid #1A1A1A;border-radius:999px;padding:7px 16px;font-weight:900;font-size:14px">犬友との出会い</span>
           <span style="background:#EAF3FF;border:2px solid #1A1A1A;border-radius:999px;padding:7px 16px;font-weight:900;font-size:14px">最大15店が出店</span>
         </div>
-        <div><a href="#contents" class="pill">コンテンツを見る<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1C64D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
+        <div style="display:flex;flex-wrap:wrap;gap:14px"><a href="#contents" class="pill">コンテンツを見る<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1C64D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a><a href="./overview.html" class="pill org">開催概要を詳しく<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C47700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
       </div>
     </div>
   </section>
@@ -237,8 +144,8 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
         <article class="card rv" style="padding:34px 30px 30px;display:flex;flex-direction:column;gap:12px;position:relative">
           <img class="chara m-shake" src="./assets/6e5667bd7583fc5df0bb0e3f2e011476.webp" alt="" style="position:absolute;right:-6px;top:-62px;width:112px">
           <span style="align-self:flex-start;font-family:'Quicksand',sans-serif;font-weight:700;color:#1A1A1A;background:#F7A531;border-radius:999px;padding:4px 14px;font-size:13px">02 ／ 入場料に込み</span>
-          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:22px">わんこ探偵の謎解き</h3>
-          <p style="margin:0;font-size:15px;line-height:1.9">8つの謎を順番に解いて、合言葉を見つけよう。必要なのは受付で渡すマップと鉛筆だけ。</p>
+          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:22px">わんこと回ろう！スタンプラリー</h3>
+          <p style="margin:0;font-size:15px;line-height:1.9">会場のスタンプポイントを愛犬とめぐって、全部そろえたら本部でプレゼント。台紙は受付でお渡しします。</p>
         </article>
         <article class="card rv" style="padding:34px 30px 30px;display:flex;flex-direction:column;gap:12px;position:relative">
           <img class="chara m-bob" src="./assets/e4149b09b2f3d59d9bbac76369d6624c.webp" alt="" style="position:absolute;right:-6px;top:-62px;width:112px">
@@ -256,46 +163,46 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
           <img class="chara m-breathe" src="./assets/f5c7f62214e819518379202cc701dcee.webp" alt="" style="position:absolute;right:-6px;top:-62px;width:112px">
           <span style="align-self:flex-start;font-family:'Quicksand',sans-serif;font-weight:700;color:#FFFFFF;background:#1C64D9;border-radius:999px;padding:4px 14px;font-size:13px">05 ／ 最大15店</span>
           <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:22px">出店ブース</h3>
-          <p style="margin:0;font-size:15px;line-height:1.9">キッチンカー・物販・体験ブース。公園側に向けて販売するので、どなたでもお買い物できます。</p>
+          <p style="margin:0;font-size:15px;line-height:1.9">キッチンカー・物販・体験ブース。公園側に向けて販売するので、どなたでもお買い物できます。一部のブースはスタンプポイントにも！</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= nazo ================= -->
-  <section id="nazo" style="position:relative;background:#1C64D9;color:#FFFFFF;border-radius:120px 120px 0 0;margin-top:-60px;padding:110px 0 130px">
+  <!-- ================= stamp rally ================= -->
+  <section id="stamp" style="position:relative;background:#1C64D9;color:#FFFFFF;border-radius:120px 120px 0 0;margin-top:-60px;padding:110px 0 130px">
     <div class="w" style="display:flex;flex-direction:column;gap:44px">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px">
         <div class="rvs" style="flex:0 0 auto;position:relative">
-          <div class="bub dl m-float" style="position:absolute;left:62%;top:-30px;width:210px;font-size:14px">合言葉をわすれちゃった…<br>いっしょに探してワン！</div>
-          <img class="chara m-shake" src="./assets/6e5667bd7583fc5df0bb0e3f2e011476.webp" alt="おどろくわんちゃん" style="width:220px">
+          <div class="bub dl m-float" style="position:absolute;left:58%;top:-78px;width:210px;font-size:14px">スタンプを集めて<br>プレゼントをもらうワン！</div>
+          <img class="chara m-shake" src="./assets/6e5667bd7583fc5df0bb0e3f2e011476.webp" alt="わくわくするわんちゃん" style="width:220px">
         </div>
         <div class="rv" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px">
-          <span style="align-self:flex-start;background:#FFFFFF;color:#1A1A1A;border-radius:999px;padding:6px 18px;font-weight:900;font-size:14px">＼ マップと鉛筆だけで参加OK ／</span>
-          <div><p class="eb" style="color:#FFD58A">Mystery Walk</p><h2 class="h2" style="color:#FFFFFF">わんこ探偵と、万葉の合言葉</h2></div>
-          <p class="lead" style="color:#FFFFFF">万葉公園を守る犬「まんよう丸」が、宝箱の合言葉を忘れちゃった！ 益田市の名物や歴史がテーマの8つの謎を順番に解いて、合言葉を見つけよう。所要時間は約1時間です。</p>
+          <span style="align-self:flex-start;background:#FFFFFF;color:#1A1A1A;border-radius:999px;padding:6px 18px;font-weight:900;font-size:14px">＼ 入場料に込み・台紙は受付で ／</span>
+          <div><p class="eb" style="color:#FFD58A">Stamp Rally</p><h2 class="h2" style="color:#FFFFFF">わんこと回ろう！スタンプラリー</h2></div>
+          <p class="lead" style="color:#FFFFFF">会場のあちこちにあるスタンプポイントを、愛犬と一緒にめぐろう。台紙には会場マップと、わんちゃんとの暮らしに役立つ豆知識つき。ゆっくり、愛犬のペースで回ってくださいね。ゴール受付は15:15までです。</p>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;color:#1A1A1A">
         <div class="card rv" style="padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
           <span style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:14px;color:#1C64D9">STEP 1</span>
           <img class="chara m-bob" src="./assets/e4149b09b2f3d59d9bbac76369d6624c.webp" alt="" style="width:110px">
-          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:20px">謎を解く</h3><p style="margin:0;font-size:14px;line-height:1.8">答えを紙に書こう</p>
+          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:20px">台紙をもらう</h3><p style="margin:0;font-size:14px;line-height:1.8">受付で台紙とマップを受け取ろう</p>
         </div>
         <div class="card rv" style="padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
           <span style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:14px;color:#1C64D9">STEP 2</span>
           <img class="chara m-bob2" src="./assets/080a5b9e8639e00ea92b0d57a247aeb2.webp" alt="" style="width:110px">
-          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:20px">マップで探す</h3><p style="margin:0;font-size:14px;line-height:1.8">答えと同じ絵のお店はどこ？</p>
+          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:20px">ポイントをめぐる</h3><p style="margin:0;font-size:14px;line-height:1.8">出店ブースやわんこ企画でスタンプ</p>
         </div>
         <div class="card rv" style="padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
           <span style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:14px;color:#1C64D9">STEP 3</span>
           <img class="chara m-wave" src="./assets/4f96eff594a887d3ee6332db6c0f7be7.webp" alt="" style="width:110px">
-          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:20px">お店で伝える</h3><p style="margin:0;font-size:14px;line-height:1.8">答えを言うと次の謎がもらえる</p>
+          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:20px">マナーを学ぶ</h3><p style="margin:0;font-size:14px;line-height:1.8">豆知識ポイントで愛犬のことを知ろう</p>
         </div>
         <div class="card rv" style="padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#FFF1DC">
           <span style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:14px;color:#9A5B00">GOAL</span>
           <img class="chara m-jump" src="./assets/f5c7f62214e819518379202cc701dcee.webp" alt="" style="width:110px">
-          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:20px">本部で合言葉</h3><p style="margin:0;font-size:14px;line-height:1.8">8つ解いたらクリア！景品抽選へ</p>
+          <h3 style="margin:0;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:20px">本部でプレゼント</h3><p style="margin:0;font-size:14px;line-height:1.8">全部そろったら本部へ！<br><span style="font-size:12.5px">景品は決定次第お知らせ</span></p>
         </div>
       </div>
     </div>
@@ -309,22 +216,22 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
         <li class="rv" style="display:flex;gap:20px;padding-bottom:26px;position:relative">
           <span aria-hidden="true" style="position:absolute;left:43px;top:88px;bottom:0;border-left:4px dotted #1C64D9"></span>
           <span style="flex:0 0 auto;width:88px;height:88px;border-radius:50%;background:#1C64D9;border:3px solid #1A1A1A;color:#FFFFFF;font-family:'Quicksand',sans-serif;font-weight:700;font-size:21px;display:flex;align-items:center;justify-content:center;box-sizing:border-box">10:00</span>
-          <div class="card" style="flex:1;padding:18px 24px"><div style="font-weight:900;font-size:19px">開場・スタート</div><div style="font-size:14px;margin-top:4px;line-height:1.8">ドッグラン・出店ブース・謎解きがオープン</div></div>
+          <div class="card" style="flex:1;padding:18px 24px"><div style="font-weight:900;font-size:19px">開場・スタート</div><div style="font-size:14px;margin-top:4px;line-height:1.8">ドッグラン・出店ブース・スタンプラリーがスタート</div></div>
         </li>
         <li class="rv" style="display:flex;gap:20px;padding-bottom:26px;position:relative">
           <span aria-hidden="true" style="position:absolute;left:43px;top:88px;bottom:0;border-left:4px dotted #1C64D9"></span>
           <span style="flex:0 0 auto;width:88px;height:88px;border-radius:50%;background:#FFFFFF;border:3px solid #1A1A1A;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;box-sizing:border-box">午前</span>
-          <div class="card" style="flex:1;padding:18px 24px"><div style="font-weight:900;font-size:19px">トレーナー相談も随時</div><div style="font-size:14px;margin-top:4px;line-height:1.8">相談枠の時間は[決定次第お知らせ]</div></div>
+          <div class="card" style="flex:1;padding:18px 24px"><div style="font-weight:900;font-size:19px">トレーナー相談も随時</div><div style="font-size:14px;margin-top:4px;line-height:1.8">相談枠の時間は決定次第お知らせします</div></div>
         </li>
         <li class="rv" style="display:flex;gap:20px;padding-bottom:26px;position:relative">
           <span aria-hidden="true" style="position:absolute;left:43px;top:88px;bottom:0;border-left:4px dotted #1C64D9"></span>
           <span style="flex:0 0 auto;width:88px;height:88px;border-radius:50%;background:#F7A531;border:3px solid #1A1A1A;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;box-sizing:border-box">午後</span>
-          <div class="card" style="flex:1;padding:18px 24px"><div style="font-weight:900;font-size:19px">ミニゲーム運動会</div><div style="font-size:14px;margin-top:4px;line-height:1.8">開始時刻・エントリー締切は[決定次第お知らせ]</div></div>
+          <div class="card" style="flex:1;padding:18px 24px"><div style="font-weight:900;font-size:19px">ミニゲーム運動会</div><div style="font-size:14px;margin-top:4px;line-height:1.8">開始時刻・エントリー締切は決定次第お知らせします</div></div>
         </li>
         <li class="rv" style="display:flex;gap:20px">
           <span style="flex:0 0 auto;width:88px;height:88px;border-radius:50%;background:#1A1A1A;border:3px solid #1A1A1A;color:#FFFFFF;font-family:'Quicksand',sans-serif;font-weight:700;font-size:21px;display:flex;align-items:center;justify-content:center;box-sizing:border-box">15:30</span>
           <div class="card" style="flex:1;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div><div style="font-weight:900;font-size:19px">イベント終了</div><div style="font-size:14px;margin-top:4px;line-height:1.8">謎解きのクリア確認は15:15まで</div></div>
+            <div><div style="font-weight:900;font-size:19px">イベント終了</div><div style="font-size:14px;margin-top:4px;line-height:1.8">スタンプラリーのゴール受付は15:15まで</div></div>
             <div style="position:relative;flex:0 0 auto">
               <span aria-hidden="true" class="m-zz" style="position:absolute;left:8px;top:-6px;font-family:'Quicksand',sans-serif;font-weight:700;color:#1C64D9;font-size:18px">z</span>
               <span aria-hidden="true" class="m-zz m-zz2" style="position:absolute;left:20px;top:-10px;font-family:'Quicksand',sans-serif;font-weight:700;color:#1C64D9;font-size:22px">z</span>
@@ -350,20 +257,20 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
           <div class="rot" style="width:250px">
             <div class="bub down" style="text-align:center">友だち追加で<br>事前受付ができるワン！</div>
             <div class="bub down" style="text-align:center">「待て」の練習課題が<br>届くよ！</div>
-            <div class="bub down" style="text-align:center">雨で延期のときも<br>すぐお知らせ！</div>
+            <div class="bub down" style="text-align:center">雨の日の開催判断も<br>すぐお知らせ！</div>
           </div>
           <img class="chara m-wave" src="./assets/4f96eff594a887d3ee6332db6c0f7be7.webp" alt="手をふるわんちゃん" style="width:220px;margin-top:10px">
         </div>
         <div style="flex:1 1 440px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
-          <div class="card rv" style="padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Quicksand',sans-serif;font-weight:700;color:#04913E">01</span><h3 style="margin:0;font-size:18px;font-weight:900">かんたん事前受付</h3><p style="margin:0;font-size:14px;line-height:1.8">来場予定を登録して、当日スムーズに入場。</p></div>
+          <div class="card rv" style="padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Quicksand',sans-serif;font-weight:700;color:#04913E">01</span><h3 style="margin:0;font-size:18px;font-weight:900">かんたん事前受付</h3><p style="margin:0;font-size:14px;line-height:1.8">来場予定を登録して、当日スムーズに入場。<br><span style="font-size:12.5px;color:#555555">受付開始は3月中旬（予定）</span></p></div>
           <div class="card rv" style="padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Quicksand',sans-serif;font-weight:700;color:#04913E">02</span><h3 style="margin:0;font-size:18px;font-weight:900">ミニゲーム予約</h3><p style="margin:0;font-size:14px;line-height:1.8">事前予約の枠は、LINEから先着で受付。</p></div>
           <div class="card rv" style="padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Quicksand',sans-serif;font-weight:700;color:#04913E">03</span><h3 style="margin:0;font-size:18px;font-weight:900">わんわん事前クエスト</h3><p style="margin:0;font-size:14px;line-height:1.8">「待て」などの練習課題が当日まで届きます。</p></div>
-          <div class="card rv" style="padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Quicksand',sans-serif;font-weight:700;color:#04913E">04</span><h3 style="margin:0;font-size:18px;font-weight:900">延期などのお知らせ</h3><p style="margin:0;font-size:14px;line-height:1.8">雨天延期などの最新情報をいち早く。</p></div>
+          <div class="card rv" style="padding:24px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Quicksand',sans-serif;font-weight:700;color:#04913E">04</span><h3 style="margin:0;font-size:18px;font-weight:900">延期などのお知らせ</h3><p style="margin:0;font-size:14px;line-height:1.8">雨天時の開催判断などの最新情報をいち早く。</p></div>
         </div>
       </div>
       <div class="rv" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px">
-        <a href="#" class="pill line m-ring" style="min-height:64px;font-size:18px;padding-left:36px">LINEで友だち追加<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#04913E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
-        <div class="hide-s" style="display:flex;align-items:center;gap:12px"><div style="width:96px;height:96px;background:#FFFFFF;border:3px solid #1A1A1A;border-radius:20px;color:#555555;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">[QRコード]</div><span style="font-size:13px;line-height:1.7;color:#444444">PCの方は<br>スマホで読み取り</span></div>
+        <a href="https://lin.ee/YzYgVkV" target="_blank" rel="noopener noreferrer" class="pill line m-ring" style="min-height:64px;font-size:18px;padding-left:36px">LINEで友だち追加<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#04913E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+        <div class="hide-s" style="display:flex;align-items:center;gap:12px"><div style="width:96px;height:96px;background:#FFFFFF;border:3px solid #1A1A1A;border-radius:20px;padding:6px;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><img src="./assets/line-qr.svg" alt="公式LINE友だち追加のQRコード" width="78" height="78" style="display:block"></div><span style="font-size:13px;line-height:1.7;color:#444444">PCの方は<br>スマホで読み取り</span></div>
       </div>
     </div>
   </section>
@@ -373,11 +280,11 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
     <div class="w" style="display:flex;flex-direction:column;align-items:center;gap:36px">
       <div class="rv" style="text-align:center"><p class="eb">Information</p><h2 class="h2">開催概要</h2></div>
       <dl class="card rv" style="margin:0;width:100%;max-width:820px;padding:10px 34px;box-sizing:border-box">
-        <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:2px dashed #CFE0F7"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">開催日</dt><dd style="margin:0;flex:1 1 300px;font-weight:700;line-height:1.8">2027年5月2日（日）<br><span style="font-size:13px;font-weight:500;color:#555555">※悪天候の場合は延期（延期日は公式LINEでお知らせします）</span></dd></div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:2px dashed #CFE0F7"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">開催日</dt><dd style="margin:0;flex:1 1 300px;font-weight:700;line-height:1.8">2027年5月2日（日）<br><span style="font-size:13px;font-weight:500;color:#555555">※雨天時の対応は決定次第お知らせします（<a href="./guide.html#rain">雨天時について</a>）</span></dd></div>
         <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:2px dashed #CFE0F7"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">時間</dt><dd style="margin:0;flex:1 1 300px;font-weight:700">10:00〜15:30</dd></div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:2px dashed #CFE0F7"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">会場</dt><dd style="margin:0;flex:1 1 300px;font-weight:700;line-height:1.8">島根県立万葉公園 太陽の広場（益田市）<br><span style="font-size:13px;font-weight:500;color:#555555">[住所・駐車場・アクセス]</span></dd></div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:2px dashed #CFE0F7"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">入場料</dt><dd style="margin:0;flex:1 1 300px;font-weight:700;line-height:1.8">1,000円（予定）／小学生以下は無料<br><span style="font-size:13px;font-weight:500;color:#555555">当日現金のみ。リストバンドで再入場OK。謎解きの参加費を含みます</span></dd></div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:2px dashed #CFE0F7"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">出店</dt><dd style="margin:0;flex:1 1 300px;font-weight:700">最大15店（キッチンカー含む）</dd></div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:2px dashed #CFE0F7"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">会場</dt><dd style="margin:0;flex:1 1 300px;font-weight:700;line-height:1.8">島根県立万葉公園 太陽の広場（益田市）<br><span style="font-size:13px;font-weight:500;color:#555555">島根県益田市高津町イ2402-1／無料駐車場あり（普通車約300台）<br><a href="./guide.html#access">アクセス・駐車場を見る</a></span></dd></div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:2px dashed #CFE0F7"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">入場料</dt><dd style="margin:0;flex:1 1 300px;font-weight:700;line-height:1.8">1,000円（予定）／小学生以下は無料<br><span style="font-size:13px;font-weight:500;color:#555555">当日現金のみ。リストバンドで再入場OK。スタンプラリーの参加費を含みます</span></dd></div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0;border-bottom:2px dashed #CFE0F7"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">出店</dt><dd style="margin:0;flex:1 1 300px;font-weight:700;line-height:1.8">最大15店（キッチンカー含む）<br><span style="font-size:13px;font-weight:500;color:#555555">1月10日から募集開始（予定）。<a href="./exhibitors.html">出店者募集を見る</a></span></dd></div>
         <div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:20px 0"><dt style="flex:0 0 110px;font-weight:900;color:#1C64D9">主催・共催</dt><dd style="margin:0;flex:1 1 300px;font-weight:700;line-height:1.8">主催：犬の幼稚園 WANPIECE（ワンピース）／ジョイパル<br>共催：トモノワ／クリエット</dd></div>
       </dl>
       <div class="rv" style="width:100%;max-width:820px;background:#FFF1DC;border:3px solid #1A1A1A;border-radius:32px;padding:26px 34px;box-sizing:border-box;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
@@ -385,16 +292,48 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
         <div style="flex:1 1 300px;min-width:0">
           <h3 style="margin:0 0 6px;font-size:18px;font-weight:900">ご来場のみなさまへ</h3>
           <ul style="margin:0;padding-left:1.2em;font-size:14.5px;line-height:2">
-            <li>会場内ではリードを必ずつけ、スタッフ・トレーナーの案内に従ってください。</li>
-            <li>[ワクチン接種などの参加条件]</li>
-            <li>[マナーベルト・排泄物の持ち帰りなどのお願い]</li>
+            <li>今年度の狂犬病予防注射と、混合ワクチンの接種が必要です（証明書の写し・スマホの写真でもOK）。</li>
+            <li>ヒート中・体調不良の子、他の犬や人を噛む心配がある子はご来場をご遠慮ください。</li>
+            <li>ドッグランの外ではリードを必ずつけ、スタッフ・トレーナーの案内に従ってください。</li>
+            <li>うんちはお持ち帰り、おしっこはお水で流してください。マーキングしやすい子はマナーベルトを。</li>
+            <li>5月でも熱中症に注意。こまめなお水と日陰での休憩を。車内への置き去りは絶対にやめましょう。</li>
           </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font-weight:900;font-size:14.5px"><a href="./rules.html">参加条件・会場ルール</a><a href="./guide.html">持ち物・アクセス・FAQ</a></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= footer ================= -->
+
+  <!-- ================= exhibitors ================= -->
+  <section id="shop" style="position:relative;background:#FFF1DC;border-radius:120px 120px 0 0;padding:110px 0 110px">
+    <div class="w" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px">
+      <div class="rvs" style="flex:0 0 auto"><img class="chara m-breathe" src="./assets/f5c7f62214e819518379202cc701dcee.webp" alt="" style="width:200px"></div>
+      <div class="rv" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <div><p class="eb">For Exhibitors</p><h2 class="h2">出店者さまを募集します</h2></div>
+        <p class="lead">キッチンカー・物販・体験ブースなど、わんちゃんにも人にもうれしいお店を最大15店募集します。2027年1月10日から受付開始予定です。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="chip">最大15店</span><span class="chip o">1月10日〜募集</span><span class="chip">スタンプポイントで送客</span></div>
+        <div><a href="./exhibitors.html" class="pill">募集の詳細を見る<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1C64D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= faq teaser ================= -->
+  <section id="faq" style="position:relative;background:#EAF3FF;border-radius:120px 120px 0 0;margin-top:-60px;padding:110px 0 110px">
+    <div class="w" style="display:flex;flex-direction:column;align-items:center;gap:30px">
+      <div class="rv" style="text-align:center"><p class="eb">FAQ</p><h2 class="h2">よくある質問</h2></div>
+      <div class="faq rv" style="width:100%;max-width:820px">
+        <details><summary>わんちゃんを連れていなくても参加できますか？</summary><p class="a">はい、どなたでもご来場いただけます。入場料は同じです。</p></details>
+        <details><summary>何頭まで連れて行けますか？</summary><p class="a">飼い主さま1名につき2頭まで（予定）です。</p></details>
+        <details><summary>ノーリードで遊べますか？</summary><p class="a">フリードッグランの中だけです。それ以外の場所では必ずリードをつけてください。</p></details>
+        <details><summary>入場料の支払い方法は？</summary><p class="a">当日、受付で現金のみです。リストバンドで再入場できます。</p></details>
+        <details><summary>雨の日はどうなりますか？</summary><p class="a">開催方法は決定次第お知らせします。当日の判断は公式LINEと公式インスタグラムで発表します。</p></details>
+      </div>
+      <a href="./guide.html#faq" class="pill">すべての質問を見る<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1C64D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    </div>
+  </section>
+  </main>
+
   <footer style="position:relative;background:#1A1A1A;color:#FFFFFF;border-radius:120px 120px 0 0;padding:90px 0 140px;text-align:center">
     <div class="w" style="display:flex;flex-direction:column;align-items:center;gap:16px">
       <div style="display:flex;align-items:flex-end;justify-content:center;gap:10px;flex-wrap:wrap">
@@ -404,6 +343,8 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
       </div>
       <p style="margin:6px 0 0;font-family:'Mochiy Pop One',sans-serif;font-size:20px">5月2日、うちの子と会いにきてね。</p>
       <p style="margin:0;font-size:13px;line-height:1.9;color:#DDDDDD">主催：犬の幼稚園 WANPIECE／ジョイパル　共催：トモノワ／クリエット</p>
+      <nav aria-label="サイト内リンク"><ul class="foot-links"><li><a href="./index.html">トップ</a></li><li><a href="./overview.html">開催概要</a></li><li><a href="./rules.html">参加条件・ルール</a></li><li><a href="./guide.html">来場ガイド・FAQ</a></li><li><a href="./exhibitors.html">出店者募集</a></li><li><a href="./privacy.html">プライバシーポリシー</a></li><li><a href="./terms.html">参加規約</a></li></ul></nav>
+      <p style="margin:0;font-size:12px;color:#BBBBBB">お問い合わせは<a href="https://lin.ee/YzYgVkV" target="_blank" rel="noopener noreferrer" style="color:#FFFFFF">公式LINE</a>のトークからどうぞ。</p>
     </div>
   </footer>
 
@@ -412,24 +353,16 @@ a{color:#1C64D9}a:hover{color:#0F3F8F}
     <img class="chara m-bob" src="./assets/080a5b9e8639e00ea92b0d57a247aeb2.webp" alt="" style="width:104px">
     <div class="rot" style="width:200px;margin-bottom:58px">
       <div class="bub left" style="font-size:13.5px">公式LINEで<br>事前受付できるワン！</div>
-      <div class="bub left" style="font-size:13.5px">謎解きは<br>入場料に込みだワン</div>
+      <div class="bub left" style="font-size:13.5px">スタンプラリーは<br>入場料に込みだワン</div>
       <div class="bub left" style="font-size:13.5px">ミニゲームの予約は<br>LINEからだワン！</div>
     </div>
   </a>
 
   <!-- ================= floating CTA ================= -->
   <div class="fab">
-    <a href="#nazo" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:6px 22px;background:#F7A531;border:3px solid #1A1A1A;border-radius:999px;text-decoration:none;color:#1A1A1A;box-shadow:0 4px 0 #1A1A1A"><span style="font-size:11px;font-weight:700">＼ 1時間で遊べる ／</span><span style="font-weight:900;font-size:15px">謎解きに挑戦</span></a>
+    <a href="#stamp" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:6px 22px;background:#F7A531;border:3px solid #1A1A1A;border-radius:999px;text-decoration:none;color:#1A1A1A;box-shadow:0 4px 0 #1A1A1A"><span style="font-size:11px;font-weight:700">＼ 愛犬とめぐろう ／</span><span style="font-weight:900;font-size:15px">スタンプラリー</span></a>
     <a href="#line" class="m-ring" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:6px 22px;background:#06C755;border:3px solid #1A1A1A;border-radius:999px;text-decoration:none;color:#0B2A17;box-shadow:0 4px 0 #1A1A1A"><span style="font-size:11px;font-weight:700">＼ 事前受付はこちら ／</span><span style="font-weight:900;font-size:15px">LINE友だち追加</span></a>
   </div>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":7000}}'>
-class Component extends DCLogic {
-  renderVals() {
-    return {};
-  }
-}
-</script>
 </body>
 </html>
